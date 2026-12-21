@@ -65,7 +65,6 @@
     .nav { display: flex; align-items: center; gap: 32px; }
     .nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
     .nav a:not(.btn):hover { color: var(--gold-deep); }
-    .nav .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
 
     /* Hero */
     .hero { padding: 96px 0 88px; }
@@ -116,8 +115,12 @@
     .contact .tiles span { background: var(--paper); }
     .contact .tiles span.g { background: var(--gold); }
     .contact .tiles span.x { background: transparent; }
-    .contact-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-    .contact a.mail { color: var(--paper); font-weight: 500; }
+    .contact-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .contact a.mail {
+      color: var(--gold); font: 700 clamp(22px, 3vw, 30px) "Space Grotesk", sans-serif;
+      text-decoration: none; border-bottom: 2px solid rgba(242, 184, 75, 0.4); padding-bottom: 2px;
+    }
+    .contact a.mail:hover { border-bottom-color: var(--gold); }
 
     /* Footer */
     footer { background: var(--ink); color: var(--mist); border-top: 1px solid var(--ink-2); }
@@ -152,7 +155,6 @@
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
-        <a class="btn btn-ink" href="#contact">Book a call</a>
       </nav>
     </div>
   </header>
@@ -163,12 +165,13 @@
         <div class="tiles" aria-hidden="true">
           <span></span><span class="g"></span><span></span>
           <span class="x"></span><span></span><span class="x"></span>
+          <span class="x"></span><span></span><span class="x"></span>
         </div>
         <h1>Your tools, working as one system.</h1>
         <p class="lead">Make.com automation and front-end development for growing businesses. We build the pieces. We make them work.</p>
         <div class="actions">
           <a class="btn btn-gold" href="#services">See what we automate</a>
-          <a class="btn btn-line" href="#contact">Book a call</a>
+          <a class="btn btn-line" href="mailto:contact@tessomate.com">Email us</a>
         </div>
       </div>
     </section>
@@ -231,12 +234,13 @@
           <div class="tiles" aria-hidden="true" style="margin-bottom: 24px">
             <span></span><span class="g"></span><span></span>
             <span class="x"></span><span></span><span class="x"></span>
+          <span class="x"></span><span></span><span class="x"></span>
           </div>
           <h2>Let’s put your pieces together.</h2>
           <p>Tell us what you’d like to automate or build. We’ll reply within one business day.</p>
         </div>
         <div class="contact-actions">
-          <a class="btn btn-gold" href="mailto:contact@tessomate.com">Email us</a>
+          <span class="eyebrow" style="color: var(--mist)">Email</span>
           <a class="mail" href="mailto:contact@tessomate.com">contact@tessomate.com</a>
         </div>
       </div>
@@ -245,7 +249,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© <span id="year">2026</span> Tessomate</span>
+      <span>© <span id="year">2026</span> Tessomate LLC</span>
       <span>Automation · Interfaces</span>
     </div>
   </footer>
