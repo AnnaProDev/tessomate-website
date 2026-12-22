@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tessomate — Blog and social media automation for agencies and businesses</title>
-  <meta name="description" content="Content Engine by Tessomate: AI drafts your articles and posts, your team approves them in Google Sheets, and everything publishes on schedule to your website, Facebook, Instagram, LinkedIn and Google Business.">
+  <title>Tessomate — Websites that don't lose leads, plus Make.com automation</title>
+  <meta name="description" content="Tessomate builds websites for service businesses with the automation built in: every inquiry lands in your CRM, your team gets a ping and the customer gets a reply right away. We also set up and fix Make.com scenarios.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tessomate.com/">
-  <meta property="og:title" content="Tessomate — your clients' blogs and social media, published on schedule">
-  <meta property="og:description" content="AI drafts the articles and posts, your team approves them in Google Sheets, and everything publishes on schedule.">
+  <meta property="og:title" content="Tessomate — a website that never loses a lead">
+  <meta property="og:description" content="Websites with the automation built in, and Make.com scenarios for the work your team still does by hand.">
   <meta property="og:image" content="https://tessomate.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,303 +17,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-    @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
-    @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url(fonts/barlow-latin-500-normal.woff2) format("woff2"); }
-    @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); }
-    @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2"); }
-    @font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
-    @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
-    @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: block; src: url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
-    /* Metric-matched fallbacks so the swap to Barlow does not move text */
-    @font-face { font-family: "Barlow Fallback"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 95.6%; ascent-override: 104.6%; descent-override: 20.9%; line-gap-override: 0%; }
-    @font-face { font-family: "Barlow Condensed Narrow Fallback"; font-weight: 500 700; src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Liberation Sans Narrow Bold"); size-adjust: 89.8%; ascent-override: 111.4%; descent-override: 22.3%; line-gap-override: 0%; }
-    @font-face { font-family: "Barlow Condensed Fallback"; font-weight: 500 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 73.6%; ascent-override: 135.9%; descent-override: 27.2%; line-gap-override: 0%; }
-
-    :root {
-      --ink: #14161F;
-      --board: #1B1E28;
-      --cell: #252935;
-      --cell-hi: #2C3140;
-      --gold: #F2B84B;
-      --gold-deep: #8A5A0B;
-      --teal: #1F6F68;
-      --teal-dark: #17544F;
-      --wall: #E9ECE8;
-      --wall-2: #F5F6F3;
-      --white: #FFFFFF;
-      --graphite: #4E5360;
-      --mist: #A9AEBB;
-      --rule: #CDD2CC;
-      --max: 1200px;
-      --gutter: clamp(16px, 4vw, 40px);
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-      --sans: "Barlow", "Barlow Fallback", system-ui, sans-serif;
-      --cond: "Barlow Condensed", "Barlow Condensed Narrow Fallback", "Barlow Condensed Fallback", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0; background: var(--wall); color: var(--ink);
-      font: 400 18px/1.55 var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: var(--gold); color: var(--ink); }
-    h1, h2, h3 { font-family: var(--cond); font-weight: 600; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
-    p, li, .sheet small { margin: 0; text-wrap: pretty; }
-    ul { margin: 0; padding: 0; list-style: none; }
-    a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-
-    /* ---------- Signs (buttons) ---------- */
-    .sign {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 50px; padding: 0 22px; border-radius: 8px; border: 0; cursor: pointer;
-      font: 600 19px/1 var(--cond); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
-      transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
-    }
-    .sign:active { transform: scale(0.97); }
-    .sign-gold { background: var(--gold); color: var(--ink); }
-    .sign-ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35); }
-    .sign-ink { background: var(--ink); color: var(--white); }
-    .sign svg { width: 16px; height: 16px; flex: none; }
-    @media (hover: hover) and (pointer: fine) {
-      .sign-gold:hover { background: #F6C766; }
-      .sign-ghost:hover { box-shadow: inset 0 0 0 2px var(--white); }
-      .sign-ink:hover { background: #2A2E3B; }
-    }
-
-    /* ---------- Header ---------- */
-    .top { position: sticky; top: 0; z-index: 20; background: var(--ink); border-bottom: 1px solid #262A36; }
-    .top .wrap { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .logo { display: flex; align-items: center; }
-    .logo svg { width: 168px; height: auto; display: block; }
-    .nav { display: flex; align-items: center; gap: 28px; }
-    .nav a.link { color: #D9DCE3; text-decoration: none; font: 500 17px/1 var(--cond); letter-spacing: 0.05em; text-transform: uppercase; transition: color 160ms ease; }
-    .nav .sign { min-height: 42px; padding: 0 16px; font-size: 17px; }
-    @media (hover: hover) and (pointer: fine) { .nav a.link:hover { color: var(--gold); } }
-    @media (max-width: 860px) { .nav a.link { display: none; } .logo svg { width: 146px; } }
-
-    /* ---------- Board (hero) ---------- */
-    .hero { background: var(--ink); color: var(--white); padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 6vw, 72px); }
-    .hero h1 { font-size: clamp(42px, 6vw, 80px); line-height: 0.98; max-width: 28ch; font-weight: 600; }
-    .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; margin-top: 22px; }
-    .hero-row .lead { margin-top: 0; }
-    .hero-row .actions { margin-top: 0; }
-    @media (max-width: 960px) { .hero-row { grid-template-columns: 1fr; } .hero-row .actions { margin-top: 10px; } }
-    .hero .lead { margin-top: 22px; max-width: 60ch; color: #C9CDD6; font-size: clamp(18px, 1.6vw, 20px); }
-    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-
-    .board { margin-top: clamp(28px, 4vw, 44px); background: var(--board); border-radius: 14px; padding: clamp(14px, 2vw, 22px); box-shadow: 0 1px 0 #2B2F3B inset, 0 20px 40px -24px rgba(0,0,0,0.6); }
-    .board table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
-    .board col.c-time { width: 168px; } .board col.c-brand { width: 20%; } .board col.c-channel { width: 16%; } .board col.c-status { width: 276px; }
-    .board caption { caption-side: bottom; text-align: left; padding-top: 14px; color: #8E94A3; font: 500 15px/1.3 var(--cond); letter-spacing: 0.06em; text-transform: uppercase; }
-    .board th { text-align: left; color: #8E94A3; font: 500 14px/1 var(--cond); letter-spacing: 0.12em; text-transform: uppercase; padding: 0 12px 12px; border-bottom: 1px solid #2E3340; }
-    .board td { padding: 12px; border-bottom: 1px solid #262A35; vertical-align: middle; font: 500 clamp(17px, 1.5vw, 21px)/1.2 var(--cond); letter-spacing: 0.03em; color: #E7E9EE; }
-    .board tr:last-child td { border-bottom: 0; }
-    .board td.item { color: #B9BECA; }
-    .board td.brand .ch { display: none; color: #8E94A3; }
-
-    .flaps { display: inline-flex; gap: 3px; }
-    .flap {
-      position: relative; width: 25px; height: 36px; border-radius: 4px; background: var(--cell);
-      display: grid; place-items: center; color: var(--gold);
-      font: 600 23px/1 var(--cond); text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset;
-      perspective: 200px;
-    }
-    .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.55); }
-    .flap span { display: block; backface-visibility: hidden; }
-    .flaps.time .flap { color: var(--white); }
-    .flaps[data-state="published"] .flap { color: var(--gold); }
-    .flaps[data-state="scheduled"] .flap { color: #FFFFFF; }
-    .flaps[data-state="approved"] .flap { color: #8FD3C9; }
-    .flaps[data-state="in-review"] .flap { color: #F4A37A; }
-    .flaps[data-state="drafting"] .flap { color: #9BA1AE; }
-
-    .proof { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; color: #C9CDD6; font-size: 17px; }
-    .proof a { color: var(--gold); font-weight: 600; }
-
-    @media (max-width: 760px) {
-      .board thead, .board colgroup { display: none; }
-      .board table { table-layout: auto; }
-      .board tr { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "time status" "meta meta" "item item"; gap: 8px 12px; padding: 12px 4px; border-bottom: 1px solid #262A35; }
-      .board tr:last-child { border-bottom: 0; }
-      .board td { padding: 0; border: 0; }
-      .board td.time { grid-area: time; }
-      .board td.status { grid-area: status; justify-self: end; }
-      .board td.brand { grid-area: meta; }
-      .board td.channel { display: none; }
-      .board td.item { grid-area: item; font-size: 17px; }
-      .board td.brand .ch { display: inline; }
-      .flap { width: 20px; height: 30px; font-size: 19px; }
-      .flaps { gap: 2px; }
-    }
-
-    /* ---------- Sections ---------- */
-    section { padding: clamp(64px, 9vw, 120px) 0; }
-    .h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1; max-width: 18ch; }
-    .intro { margin-top: 18px; max-width: 58ch; color: var(--graphite); font-size: 19px; }
-
-    /* Route */
-    .route { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
-    .route::before { content: ""; position: absolute; left: 11px; right: 11px; top: 10px; height: 3px; background: var(--ink); border-radius: 2px; }
-    .stop { position: relative; padding-right: 28px; }
-    .stop .dot { width: 23px; height: 23px; border-radius: 5px; background: var(--ink); border: 4px solid var(--wall); box-sizing: content-box; margin: -4px 0 0 -4px; }
-    .stop.human .dot { background: var(--gold); box-shadow: 0 0 0 2px var(--ink) inset; }
-    .stop h3 { margin-top: 18px; font-size: 30px; letter-spacing: 0.02em; text-transform: uppercase; }
-    .stop p { margin-top: 8px; color: var(--graphite); max-width: 32ch; }
-    @media (max-width: 860px) {
-      .route { grid-template-columns: 1fr; gap: 28px; }
-      .route::before { left: 10px; right: auto; top: 12px; bottom: 12px; width: 3px; height: auto; }
-      .stop { padding: 0 0 0 48px; }
-      .stop .dot { position: absolute; left: 0; top: 2px; margin: 0; }
-      .stop h3 { margin-top: 0; }
-    }
-
-    /* Approval sheet */
-    .approve { background: var(--wall-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-    .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-    @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); } }
-    .split > * { min-width: 0; }
-    .sheet { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -28px rgba(20,22,31,0.35); }
-    .sheet-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: #F1F3F0; border-bottom: 1px solid var(--rule); font: 500 15px/1 var(--cond); letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphite); }
-    .sheet-bar b { color: var(--ink); font-weight: 600; }
-    .sheet-scroll { overflow-x: auto; position: relative; }
-    .sheet table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
-    .sheet th { text-align: left; font: 600 13px/1 var(--sans); color: var(--graphite); background: #F8F9F7; padding: 9px 12px; border-bottom: 1px solid var(--rule); border-right: 1px solid #E4E7E3; }
-    .sheet td { padding: 10px 12px; border-bottom: 1px solid #E4E7E3; border-right: 1px solid #E4E7E3; vertical-align: middle; }
-    .sheet tr:last-child td { border-bottom: 0; }
-    .sheet .topic b { display: block; font-weight: 600; line-height: 1.25; }
-    .sheet .topic small { color: var(--graphite); font-size: 13px; }
-    .thumbs { display: flex; gap: 4px; }
-    .thumb { width: 34px; height: 34px; border-radius: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 4px; }
-    .thumb i { border-radius: 2px; background: rgba(255,255,255,0.75); }
-    .thumb i:nth-child(2) { background: rgba(255,255,255,0.35); }
-    .sheet .flaps .flap { width: 16px; height: 24px; font-size: 15px; background: var(--ink); border-radius: 3px; }
-    .check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 600 14px/1 var(--sans); user-select: none; }
-    .check input { appearance: none; margin: 0; width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--ink); background: var(--white); display: grid; place-items: center; cursor: pointer; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
-    .check input:active { transform: scale(0.92); }
-    .check input::after { content: ""; width: 10px; height: 6px; border-left: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: translateY(-1px) rotate(-45deg) scale(0.6); opacity: 0; transition: transform 200ms var(--ease-out), opacity 120ms ease; }
-    .check input:checked { background: var(--gold); }
-    .check input:checked::after { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1); }
-    @media (max-width: 640px) {
-      .sheet table { min-width: 0; }
-      .sheet thead { display: none; }
-      .sheet table, .sheet tbody { display: block; }
-      .sheet tr { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "topic approve" "thumbs status"; gap: 12px; padding: 14px; border-bottom: 1px solid #E4E7E3; }
-      .sheet tr:last-child { border-bottom: 0; }
-      .sheet td { padding: 0; border: 0; }
-      .sheet td.topic { grid-area: topic; }
-      .sheet td.cov { grid-area: thumbs; align-self: center; }
-      .sheet td.st { grid-area: status; align-self: center; }
-      .sheet td.ap { grid-area: approve; }
-      .sheet-bar span:last-child { display: none; }
-    }
-    .sheet-note { padding: 10px 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--graphite); background: #F8F9F7; }
-    .approve ul.facts { margin-top: 26px; display: grid; gap: 12px; }
-    .approve ul.facts li { padding-left: 26px; position: relative; }
-    .approve ul.facts li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 3px; background: var(--ink); }
-
-    /* Case */
-    .case { background: var(--ink); color: var(--white); }
-    .case .h2 { max-width: 22ch; }
-    .case-meta { margin-top: 22px; color: #9AA0AE; font: 500 20px/1.4 var(--cond); letter-spacing: 0.02em; }
-    .case-grid { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); }
-    @media (max-width: 860px) { .case-grid { grid-template-columns: 1fr; } }
-    .case h3 { font-size: 26px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--gold); }
-    .case p, .case li { color: #C9CDD6; }
-    .case p { margin-top: 12px; }
-    .case ul.built { margin-top: 12px; display: grid; gap: 10px; }
-    .case ul.built li { padding-left: 22px; position: relative; }
-    .case ul.built li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 2px; background: var(--gold); }
-    .results { margin-top: clamp(40px, 6vw, 64px); background: var(--board); border-radius: 14px; padding: 6px clamp(14px, 2vw, 22px); }
-    .result { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid #2A2E3A; }
-    .result:last-child { border-bottom: 0; }
-    .result .flaps .flap { width: 30px; height: 44px; font-size: 28px; }
-    .result p { margin: 0; color: #E7E9EE; font-size: 19px; }
-    .result p small { display: block; color: #9AA0AE; font-size: 15px; margin-top: 2px; }
-    @media (max-width: 560px) { .result { grid-template-columns: 1fr; gap: 10px; } .result .flaps .flap { width: 24px; height: 36px; font-size: 23px; } }
-    .stack { margin-top: 22px; color: #9AA0AE; font-size: 16px; }
-
-    /* Audiences */
-    .signs { margin-top: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 860px) { .signs { grid-template-columns: 1fr; } }
-    .panel { background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); }
-    .panel-head { background: var(--teal); color: var(--white); padding: 18px 22px; display: flex; align-items: center; gap: 14px; }
-    .panel-head h3 { font-size: 32px; letter-spacing: 0.03em; text-transform: uppercase; }
-    .panel-head .glyph { width: 38px; height: 38px; border-radius: 7px; background: var(--white); color: var(--teal); display: grid; place-items: center; flex: none; }
-    .panel-head .glyph svg { width: 22px; height: 22px; }
-    .panel-body { padding: 22px; }
-    .panel-body ul { display: grid; gap: 12px; }
-    .panel-body li { padding-left: 24px; position: relative; }
-    .panel-body li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 3px; background: var(--teal); }
-
-    /* Prices */
-    .prices { background: var(--wall-2); border-top: 1px solid var(--rule); }
-    .fares { margin-top: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 960px) { .fares { grid-template-columns: 1fr; } }
-    .fare { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
-    .fare .panel-head { padding: 14px 22px; }
-    .fare .panel-head h3 { font-size: 26px; }
-    .fare-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 22px; border-bottom: 1px solid #E4E7E3; }
-    .fare-row:last-of-type { border-bottom: 0; }
-    .fare-row h4 { margin: 0; font: 600 22px/1.15 var(--cond); letter-spacing: 0.02em; text-transform: uppercase; }
-    .fare-row .price { font: 600 24px/1.1 var(--cond); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-    .fare-row .price small { display: block; font: 500 14px/1.3 var(--sans); color: var(--graphite); }
-    .fare-row p { grid-column: 1 / -1; color: var(--graphite); font-size: 16px; }
-    .fare-foot { padding: 16px 22px; background: #F8F9F7; border-top: 1px solid var(--rule); font-size: 15px; color: var(--graphite); }
-    .fare-cta { padding: 0 22px 22px; background: #F8F9F7; }
-    .fine { margin-top: 24px; max-width: 70ch; color: var(--graphite); font-size: 16px; }
-
-    /* Other work */
-    .other-grid { margin-top: clamp(32px, 5vw, 48px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 3px solid var(--ink); }
-    .other-grid > div { padding: 22px 24px 0 0; }
-    .other-grid > div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
-    .other-grid h3 { font-size: 26px; letter-spacing: 0.02em; text-transform: uppercase; }
-    .other-grid p { margin-top: 10px; color: var(--graphite); }
-    @media (max-width: 860px) {
-      .other-grid { grid-template-columns: 1fr; }
-      .other-grid > div, .other-grid > div + div { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
-    }
-
-    /* FAQ */
-    .faq { background: var(--wall-2); border-top: 1px solid var(--rule); }
-    .faq-list { margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--rule); max-width: 860px; }
-    .faq details { border-bottom: 1px solid var(--rule); }
-    .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font: 600 clamp(22px, 2.2vw, 26px)/1.2 var(--cond); letter-spacing: 0.01em; }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq .pm { width: 22px; height: 22px; position: relative; flex: none; }
-    .faq .pm::before, .faq .pm::after { content: ""; position: absolute; left: 3px; right: 3px; top: 10px; height: 2.5px; background: var(--ink); border-radius: 2px; transition: transform 200ms var(--ease-out); }
-    .faq .pm::after { transform: rotate(90deg); }
-    .faq details[open] .pm::after { transform: rotate(0deg); }
-    .faq details p { padding: 0 0 22px; max-width: 64ch; color: var(--graphite); }
-
-    /* Contact */
-    .contact { background: var(--ink); color: var(--white); padding: clamp(72px, 10vw, 136px) 0; }
-    .contact .h2 { max-width: 16ch; }
-    .contact .intro { color: #C9CDD6; }
-    .mailbox { margin-top: clamp(32px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
-    .mail { color: var(--gold); font: 600 clamp(30px, 5.2vw, 64px)/1.05 var(--cond); letter-spacing: 0.01em; text-decoration: none; border-bottom: 3px solid rgba(242,184,75,0.35); padding-bottom: 4px; overflow-wrap: anywhere; transition: border-color 160ms ease; }
-    @media (hover: hover) and (pointer: fine) { .mail:hover { border-bottom-color: var(--gold); } }
-    .copy { min-width: 172px; }
-    .copy .label-copied { display: none; }
-    .copy.done .label-copy { display: none; }
-    .copy.done .label-copied { display: inline; }
-
-    footer { background: #0E1016; color: #8E94A3; font-size: 15px; }
-    footer .wrap { padding-top: 26px; padding-bottom: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
-    footer a { color: #C9CDD6; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .sign, .check input, .check input::after, .faq .pm::before, .faq .pm::after { transition: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
@@ -330,10 +34,9 @@
         </svg>
       </a>
       <nav class="nav" aria-label="Main">
-        <a class="link" href="#how">How it works</a>
-        <a class="link" href="#case">Case</a>
-        <a class="link" href="#prices">Prices</a>
-        <a class="link" href="#other">Other work</a>
+        <a class="link" href="#websites">Websites</a>
+        <a class="link" href="#automate">Automation</a>
+        <a class="link" href="#how">How we work</a>
         <a class="sign sign-gold" href="#contact">Email us</a>
       </nav>
     </div>
@@ -342,215 +45,179 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <h1 id="hero-title">Your clients' blogs and social media, published on schedule.</h1>
-<div class="hero-row">
-          <p class="lead">A content system for marketing agencies and growing businesses. AI drafts the articles and posts, your team approves them in Google Sheets, and everything goes out to your website, Facebook, Instagram, LinkedIn and Google Business.</p>
-        <div class="actions">
-          <a class="sign sign-gold" href="#contact">Email us</a>
-          <a class="sign sign-ghost" href="#prices">See prices</a>
-        </div>
+        <h1 id="hero-title">A website that never loses a lead.</h1>
+        <div class="hero-row">
+          <p class="lead">We build websites for service businesses and connect them to the tools you already use. Every inquiry lands in your CRM, the right person gets a ping, and the customer gets a reply right away, even at 11 p.m. on a Sunday.</p>
+          <div class="actions">
+            <a class="sign sign-gold" href="#contact">Email us</a>
+            <a class="sign sign-ghost" href="#websites">What we build</a>
+          </div>
         </div>
 
-        <div class="board">
+        <div class="board runs">
           <table>
-            <caption>Sample board with demo brands</caption>
-            <colgroup><col class="c-time"><col class="c-brand"><col class="c-channel"><col><col class="c-status"></colgroup>
-            <thead>
-              <tr><th scope="col">Time</th><th scope="col">Brand</th><th scope="col">Channel</th><th scope="col">Item</th><th scope="col">Status</th></tr>
-            </thead>
-            <tbody id="board-rows">
-              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>0</span></span><span class="flap"><span>9</span></span><span class="flap"><span>:</span></span><span class="flap"><span>0</span></span><span class="flap"><span>0</span></span></span><span class="sr">09:00</span></td><td class="brand">Harbor Dental<span class="ch"> · Blog</span></td><td class="channel">Blog</td><td class="item">Root canal myths</td><td class="status"><span class="flaps" data-state="published" aria-hidden="true"><span class="flap"><span>P</span></span><span class="flap"><span>U</span></span><span class="flap"><span>B</span></span><span class="flap"><span>L</span></span><span class="flap"><span>I</span></span><span class="flap"><span>S</span></span><span class="flap"><span>H</span></span><span class="flap"><span>E</span></span><span class="flap"><span>D</span></span></span><span class="sr">published</span></td></tr>
-              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>0</span></span><span class="flap"><span>:</span></span><span class="flap"><span>3</span></span><span class="flap"><span>0</span></span></span><span class="sr">10:30</span></td><td class="brand">Harbor Dental<span class="ch"> · Instagram</span></td><td class="channel">Instagram</td><td class="item">Root canal myths</td><td class="status"><span class="flaps" data-state="scheduled" aria-hidden="true"><span class="flap"><span>S</span></span><span class="flap"><span>C</span></span><span class="flap"><span>H</span></span><span class="flap"><span>E</span></span><span class="flap"><span>D</span></span><span class="flap"><span>U</span></span><span class="flap"><span>L</span></span><span class="flap"><span>E</span></span><span class="flap"><span>D</span></span></span><span class="sr">scheduled</span></td></tr>
-              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>2</span></span><span class="flap"><span>:</span></span><span class="flap"><span>0</span></span><span class="flap"><span>0</span></span></span><span class="sr">12:00</span></td><td class="brand">Maple Home Care<span class="ch"> · LinkedIn</span></td><td class="channel">LinkedIn</td><td class="item">Hiring caregivers</td><td class="status"><span class="flaps" data-state="approved" aria-hidden="true"><span class="flap"><span>A</span></span><span class="flap"><span>P</span></span><span class="flap"><span>P</span></span><span class="flap"><span>R</span></span><span class="flap"><span>O</span></span><span class="flap"><span>V</span></span><span class="flap"><span>E</span></span><span class="flap"><span>D</span></span><span class="flap"><span> </span></span></span><span class="sr">approved</span></td></tr>
-              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>4</span></span><span class="flap"><span>:</span></span><span class="flap"><span>1</span></span><span class="flap"><span>5</span></span></span><span class="sr">14:15</span></td><td class="brand">Maple Home Care<span class="ch"> · Google Business</span></td><td class="channel">Google Business</td><td class="item">Winter visiting hours</td><td class="status"><span class="flaps" data-state="in-review" aria-hidden="true"><span class="flap"><span>I</span></span><span class="flap"><span>N</span></span><span class="flap"><span> </span></span><span class="flap"><span>R</span></span><span class="flap"><span>E</span></span><span class="flap"><span>V</span></span><span class="flap"><span>I</span></span><span class="flap"><span>E</span></span><span class="flap"><span>W</span></span></span><span class="sr">in review</span></td></tr>
-              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>6</span></span><span class="flap"><span>:</span></span><span class="flap"><span>0</span></span><span class="flap"><span>0</span></span></span><span class="sr">16:00</span></td><td class="brand">Little Steps Therapy<span class="ch"> · Blog</span></td><td class="channel">Blog</td><td class="item">Speech milestones at 2</td><td class="status"><span class="flaps" data-state="drafting" aria-hidden="true"><span class="flap"><span>D</span></span><span class="flap"><span>R</span></span><span class="flap"><span>A</span></span><span class="flap"><span>F</span></span><span class="flap"><span>T</span></span><span class="flap"><span>I</span></span><span class="flap"><span>N</span></span><span class="flap"><span>G</span></span><span class="flap"><span> </span></span></span><span class="sr">drafting</span></td></tr>
+            <caption>Sample: what happens to one inquiry on a demo site</caption>
+            <colgroup><col class="c-time"><col class="c-scn"><col class="c-route"><col class="c-status"></colgroup>
+            <thead><tr><th scope="col">Time</th><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Status</th></tr></thead>
+            <tbody id="runs">
+              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>4</span></span><span class="flap"><span>:</span></span><span class="flap"><span>0</span></span><span class="flap"><span>2</span></span></span><span class="sr">14:02</span></td><td class="scn">Inquiry received</td><td class="what">Quote request for a kitchen sink repair, sent from the website</td><td class="status"><span class="flaps" data-state="done" aria-hidden="true"><span class="flap"><span>D</span></span><span class="flap"><span>O</span></span><span class="flap"><span>N</span></span><span class="flap"><span>E</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span></span><span class="sr">done</span></td></tr>
+              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>4</span></span><span class="flap"><span>:</span></span><span class="flap"><span>0</span></span><span class="flap"><span>2</span></span></span><span class="sr">14:02</span></td><td class="scn">Added to CRM</td><td class="what">New contact and deal with the job details</td><td class="status"><span class="flaps" data-state="queued" aria-hidden="true"><span class="flap"><span>Q</span></span><span class="flap"><span>U</span></span><span class="flap"><span>E</span></span><span class="flap"><span>U</span></span><span class="flap"><span>E</span></span><span class="flap"><span>D</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span></span><span class="sr">queued</span></td></tr>
+              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>4</span></span><span class="flap"><span>:</span></span><span class="flap"><span>0</span></span><span class="flap"><span>2</span></span></span><span class="sr">14:02</span></td><td class="scn">Team notified</td><td class="what">Message to the owner with the customer's phone</td><td class="status"><span class="flaps" data-state="queued" aria-hidden="true"><span class="flap"><span>Q</span></span><span class="flap"><span>U</span></span><span class="flap"><span>E</span></span><span class="flap"><span>U</span></span><span class="flap"><span>E</span></span><span class="flap"><span>D</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span></span><span class="sr">queued</span></td></tr>
+              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>4</span></span><span class="flap"><span>:</span></span><span class="flap"><span>0</span></span><span class="flap"><span>2</span></span></span><span class="sr">14:02</span></td><td class="scn">Reply sent</td><td class="what">Email to the customer: we got it, here is what happens next</td><td class="status"><span class="flaps" data-state="queued" aria-hidden="true"><span class="flap"><span>Q</span></span><span class="flap"><span>U</span></span><span class="flap"><span>E</span></span><span class="flap"><span>U</span></span><span class="flap"><span>E</span></span><span class="flap"><span>D</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span></span><span class="sr">queued</span></td></tr>
+              <tr><td class="time"><span class="flaps time" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span>4</span></span><span class="flap"><span>:</span></span><span class="flap"><span>0</span></span><span class="flap"><span>3</span></span></span><span class="sr">14:03</span></td><td class="scn">Follow-up set</td><td class="what">Reminder for the team if nobody calls back in 2 hours</td><td class="status"><span class="flaps" data-state="queued" aria-hidden="true"><span class="flap"><span>Q</span></span><span class="flap"><span>U</span></span><span class="flap"><span>E</span></span><span class="flap"><span>U</span></span><span class="flap"><span>E</span></span><span class="flap"><span>D</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span><span class="flap"><span>&nbsp;</span></span></span><span class="sr">queued</span></td></tr>
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
 
-        <p class="proof">Running for a US agency with 5 healthcare brands. About $0.14 in automation costs per article with its posts. <a href="#case">Read the case</a></p>
+    <section id="websites" aria-labelledby="web-title">
+      <div class="wrap">
+        <h2 class="h2" id="web-title">Two ways to start</h2>
+        <p class="intro">Leads often get lost after the form is sent: the email sits unread, nobody calls back, and the customer books someone else.</p>
+        <div class="signs">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14h4"/></svg></span>
+              <h3>A new website</h3>
+            </div>
+            <div class="panel-body">
+              <ul>
+                <li>Pages for each service and the areas you cover</li>
+                <li>Forms that ask for the details you need to quote</li>
+                <li>Every inquiry sent to your CRM, your team and the customer</li>
+                <li>Fast on phones, built in React and Next.js</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
+              <h3>The site you have</h3>
+            </div>
+            <div class="panel-body">
+              <ul>
+                <li>Your current forms connected to your CRM and email</li>
+                <li>An instant reply to every customer, with next steps</li>
+                <li>A reminder if nobody follows up in time</li>
+                <li>A weekly summary of inquiries and where they came from</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prices" id="automate" aria-labelledby="automate-title">
+      <div class="wrap">
+        <h2 class="h2" id="automate-title">Automation beyond the website</h2>
+        <p class="intro">We set up Make.com scenarios for the rest of the work your team still does by hand. If someone copies data from one tool to another every day, that is usually a scenario.</p>
+        <div class="uses">
+          <div class="use">
+            <h3>Leads and sales</h3>
+            <ul>
+              <li>Website and ad forms straight into your CRM</li>
+              <li>A Slack or email alert to the right person</li>
+              <li>Follow-up emails and tasks set up automatically</li>
+            </ul>
+          </div>
+          <div class="use">
+            <h3>Orders and invoices</h3>
+            <ul>
+              <li>Invoices created and sent when an order comes in</li>
+              <li>Payments and orders logged in Google Sheets</li>
+              <li>Reminders for unpaid invoices</li>
+            </ul>
+          </div>
+          <div class="use">
+            <h3>Reports</h3>
+            <ul>
+              <li>Weekly numbers pulled from several tools into one sheet</li>
+              <li>A summary emailed to you on a schedule</li>
+            </ul>
+          </div>
+          <div class="use">
+            <h3>Clients and operations</h3>
+            <ul>
+              <li>New client folders, documents and tasks in one step</li>
+              <li>Data kept in sync between your tools</li>
+              <li>AI steps where they help: sorting requests, drafting replies, summarizing notes</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <h2 class="h2" id="how-title">From a topic in a sheet to a live post</h2>
+        <h2 class="h2" id="how-title">How we work</h2>
         <div class="route">
           <div class="stop">
             <div class="dot" aria-hidden="true"></div>
-            <h3>Plan</h3>
-            <p>Add topics and keywords to a Google Sheet, or we draft a 3-month plan with you.</p>
+            <h3>Look</h3>
+            <p>Send us your website or describe the process. We test it and reply with a short plan.</p>
           </div>
           <div class="stop">
             <div class="dot" aria-hidden="true"></div>
-            <h3>Draft</h3>
-            <p>AI writes an SEO article with a cover image and saves it as a draft on your site, then writes captions and images for each channel.</p>
+            <h3>Build</h3>
+            <p>We build the site and the scenarios in your accounts and test them on real inquiries.</p>
           </div>
           <div class="stop human">
             <div class="dot" aria-hidden="true"></div>
-            <h3>Approve</h3>
-            <p>Preview everything in the sheet. Make a new version of any image with one click. Nothing goes live without approval.</p>
+            <h3>Check</h3>
+            <p>You and your team try it before it goes live.</p>
           </div>
           <div class="stop">
             <div class="dot" aria-hidden="true"></div>
-            <h3>Publish</h3>
-            <p>Approved content goes out on schedule. Every post is checked, and you get an alert by email or Telegram if something fails.</p>
+            <h3>Hand over</h3>
+            <p>You get the working system, plain documentation, and support when you need it.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="approve" aria-labelledby="approve-title">
-      <div class="wrap split">
+    <section class="case" aria-labelledby="fix-title">
+      <div class="wrap fixit">
         <div>
-          <h2 class="h2" id="approve-title">Your team signs off on every piece.</h2>
-          <p class="intro">The sheet shows the article, the cover and each post before anything is published. Edit a line, swap an image, then tick Approve.</p>
-          <ul class="facts">
-            <li>One control sheet for every brand you run.</li>
-            <li>A new version of any image with one click.</li>
-            <li>Approved items get a publishing time on the schedule.</li>
-          </ul>
+          <h2 class="h2" id="fix-title">Already using Make?</h2>
+          <p class="intro">Scenarios built over time tend to break quietly, use more operations than they need, and live in one person's head. We can take them over.</p>
         </div>
-        <div class="sheet">
-          <div class="sheet-bar"><span><b>Content plan</b> · demo sheet</span><span>Try it: tick Approve</span></div>
-          <div class="sheet-scroll">
-            <table>
-              <thead><tr><th scope="col">Topic</th><th scope="col">Cover and posts</th><th scope="col">Status</th><th scope="col">Approve</th></tr></thead>
-              <tbody>
-                <tr data-time="TUE 09:00">
-                  <td class="topic"><b>Root canal myths</b><small>Harbor Dental · Blog + 4 posts</small></td>
-                  <td class="cov"><div class="thumbs" aria-hidden="true"><span class="thumb" style="background:#1F6F68"><i></i><i></i><i></i><i></i></span><span class="thumb" style="background:#2C3140"><i></i><i></i><i></i><i></i></span><span class="thumb" style="background:#8A5A0B"><i></i><i></i><i></i><i></i></span></div></td>
-                  <td class="st"><span class="flaps" data-state="in-review" aria-hidden="true"><span class="flap"><span>I</span></span><span class="flap"><span>N</span></span><span class="flap"><span> </span></span><span class="flap"><span>R</span></span><span class="flap"><span>E</span></span><span class="flap"><span>V</span></span><span class="flap"><span>I</span></span><span class="flap"><span>E</span></span><span class="flap"><span>W</span></span></span><span class="sr">in review</span></td>
-                  <td class="ap"><label class="check"><input type="checkbox"><span>Approve</span></label></td>
-                </tr>
-                <tr data-time="WED 12:00">
-                  <td class="topic"><b>Hiring caregivers this winter</b><small>Maple Home Care · LinkedIn</small></td>
-                  <td class="cov"><div class="thumbs" aria-hidden="true"><span class="thumb" style="background:#4E5360"><i></i><i></i><i></i><i></i></span><span class="thumb" style="background:#1F6F68"><i></i><i></i><i></i><i></i></span></div></td>
-                  <td class="st"><span class="flaps" data-state="in-review" aria-hidden="true"><span class="flap"><span>I</span></span><span class="flap"><span>N</span></span><span class="flap"><span> </span></span><span class="flap"><span>R</span></span><span class="flap"><span>E</span></span><span class="flap"><span>V</span></span><span class="flap"><span>I</span></span><span class="flap"><span>E</span></span><span class="flap"><span>W</span></span></span><span class="sr">in review</span></td>
-                  <td class="ap"><label class="check"><input type="checkbox"><span>Approve</span></label></td>
-                </tr>
-                <tr data-time="THU 16:00">
-                  <td class="topic"><b>Speech milestones at 2</b><small>Little Steps Therapy · Blog + 3 posts</small></td>
-                  <td class="cov"><div class="thumbs" aria-hidden="true"><span class="thumb" style="background:#8A5A0B"><i></i><i></i><i></i><i></i></span><span class="thumb" style="background:#4E5360"><i></i><i></i><i></i><i></i></span><span class="thumb" style="background:#1F6F68"><i></i><i></i><i></i><i></i></span></div></td>
-                  <td class="st"><span class="flaps" data-state="in-review" aria-hidden="true"><span class="flap"><span>I</span></span><span class="flap"><span>N</span></span><span class="flap"><span> </span></span><span class="flap"><span>R</span></span><span class="flap"><span>E</span></span><span class="flap"><span>V</span></span><span class="flap"><span>I</span></span><span class="flap"><span>E</span></span><span class="flap"><span>W</span></span></span><span class="sr">in review</span></td>
-                  <td class="ap"><label class="check"><input type="checkbox"><span>Approve</span></label></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="sheet-note">Demo brands and topics. In the real sheet each row links to the draft article and its posts.</p>
-        </div>
+        <ul class="checklist">
+          <li><span class="flaps" data-state="done" aria-hidden="true"><span class="flap"><span>F</span></span><span class="flap"><span>I</span></span><span class="flap"><span>X</span></span></span><span><b>Fix what is broken</b>We find failing runs and repair them.</span></li>
+          <li><span class="flaps" data-state="done" aria-hidden="true"><span class="flap"><span>O</span></span><span class="flap"><span>P</span></span><span class="flap"><span>S</span></span></span><span><b>Use fewer operations</b>We remove steps and calls you pay for but don't need.</span></li>
+          <li><span class="flaps" data-state="done" aria-hidden="true"><span class="flap"><span>D</span></span><span class="flap"><span>O</span></span><span class="flap"><span>C</span></span></span><span><b>Write it down</b>Each scenario gets a plain description your team can follow.</span></li>
+          <li><span class="flaps" data-state="done" aria-hidden="true"><span class="flap"><span>L</span></span><span class="flap"><span>O</span></span><span class="flap"><span>G</span></span></span><span><b>Hear about failures first</b>Alerts reach you before a customer notices something is wrong.</span></li>
+        </ul>
       </div>
     </section>
 
-    <section class="case" id="case" aria-labelledby="case-title">
+    <section class="approve" aria-labelledby="build-title">
       <div class="wrap">
-        <h2 class="h2" id="case-title">How a US marketing agency runs blogs and social media for 5 healthcare brands from one spreadsheet</h2>
-        <p class="case-meta">Healthcare, senior care and early childhood intervention · Blog, Facebook, Instagram, LinkedIn, Google Business</p>
-        <div class="case-grid">
-          <div>
-            <h3>The problem</h3>
-            <p>Every brand needed regular SEO articles and posts on four platforms. The team wrote, formatted and published each piece by hand. Each new client meant more manual work, and a missed post was noticed only when the client asked about it.</p>
-          </div>
-          <div>
-            <h3>What we built</h3>
-            <ul class="built">
-              <li>One control sheet for all brands, with topics, keywords and previews.</li>
-              <li>Shared workflows for articles and posts, so a fix reaches every brand at once.</li>
-              <li>A new version of any image with one button in the sheet.</li>
-              <li>Human approval before anything goes live, then scheduled publishing.</li>
-              <li>A check on every publication, with alerts by email and Telegram.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="results">
-          <div class="result"><div class="flaps" data-state="published" aria-hidden="true"><span class="flap"><span>5</span></span></div><p><span class="sr">5 </span>brands on one shared system</p></div>
-          <div class="result"><div class="flaps" data-state="published" aria-hidden="true"><span class="flap"><span>6</span></span></div><p><span class="sr">6 </span>shared workflows instead of more than 20 client-specific ones<small>Each brand keeps one small connector for its website.</small></p></div>
-          <div class="result"><div class="flaps" data-state="published" aria-hidden="true"><span class="flap"><span>$</span></span><span class="flap"><span>0</span></span><span class="flap"><span>.</span></span><span class="flap"><span>1</span></span><span class="flap"><span>4</span></span></div><p><span class="sr">$0.14 </span>in Make per article with its posts<small>About 69 Make credits, down from about 77. AI usage is billed separately.</small></p></div>
-          <div class="result"><div class="flaps" data-state="published" aria-hidden="true"><span class="flap"><span>1</span></span><span class="flap"><span> </span></span><span class="flap"><span>R</span></span><span class="flap"><span>O</span></span><span class="flap"><span>W</span></span></div><p><span class="sr">One row </span>in the control sheet to add a new brand<small>No new workflows to build.</small></p></div>
-        </div>
-        <p class="stack">Stack: Make.com, Google Sheets and Apps Script, OpenAI, Wix, Telegram.</p>
-      </div>
-    </section>
-
-    <section aria-labelledby="who-title">
-      <div class="wrap">
-        <h2 class="h2" id="who-title">Built for agencies and the businesses they serve</h2>
-        <div class="signs">
-          <div class="panel">
-            <div class="panel-head">
-              <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-              <h3>Agencies</h3>
-            </div>
-            <div class="panel-body">
-              <ul>
-                <li>One control sheet for all your clients.</li>
-                <li>Add a client without building new workflows. A fix reaches every brand at once.</li>
-                <li>Your brand and your client relationships stay yours.</li>
-                <li>Runs in your own Make, OpenAI and Google accounts, so you own the system.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head">
-              <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M10 21v-5h4v5"/></svg></span>
-              <h3>Businesses</h3>
-            </div>
-            <div class="panel-body">
-              <ul>
-                <li>Regular articles for local SEO and posts for Google Business.</li>
-                <li>You review every piece before it goes live.</li>
-                <li>One plan for several locations or brands.</li>
-                <li>No patient data is ever used in the system.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="prices" id="prices" aria-labelledby="prices-title">
-      <div class="wrap">
-        <h2 class="h2" id="prices-title">Prices</h2>
-        <p class="intro">Fixed prices in US dollars. Make, OpenAI and website plans are billed to your own accounts; for most clients the automation costs a few dollars a month.</p>
-        <div class="fares">
-          <div class="fare">
-            <div class="panel-head"><h3>For agencies</h3></div>
-            <div class="fare-row"><h4>Paid pilot</h4><div class="price">$750<small>one time</small></div><p>One brand for 30 days, credited toward setup.</p></div>
-            <div class="fare-row"><h4>Engine Setup</h4><div class="price">$2,900<small>one time</small></div><p>Shared workflows, control sheet, up to 3 brands, team training. $350 for each extra brand.</p></div>
-            <div class="fare-row"><h4>Engine Care</h4><div class="price">$200<small>per brand / month</small></div><p>Monitoring, fixes and updates. $600 per month minimum.</p></div>
-            <div class="fare-cta" style="padding-top: 18px"><a class="sign sign-ink" href="#contact">Ask about a pilot</a></div>
-          </div>
-          <div class="fare">
-            <div class="panel-head"><h3>For businesses</h3></div>
-            <div class="fare-row"><h4>Starter</h4><div class="price">$590<small>per month</small></div><p>4 articles and 16 posts.</p></div>
-            <div class="fare-row"><h4>Growth</h4><div class="price">$990<small>per month</small></div><p>8 articles, 32 posts, Google Business posts, monthly report.</p></div>
-            <div class="fare-row"><h4>Multi-location</h4><div class="price">from $1,690<small>per month</small></div><p>Up to 3 locations or brands.</p></div>
-            <div class="fare-foot">One-time setup: $990, or $495 with a 6-month agreement.</div>
-            <div class="fare-cta" style="padding-top: 0"><a class="sign sign-ink" href="#contact">Ask about a plan</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="other" aria-labelledby="other-title">
-      <div class="wrap">
-        <h2 class="h2" id="other-title">Other automation and front-end work</h2>
-        <p class="intro">We also connect the tools a business already uses and build the interfaces around them.</p>
+        <h2 class="h2" id="build-title">How we build</h2>
         <div class="other-grid">
           <div>
-            <h3>Make.com scenarios</h3>
-            <p>Leads to your CRM, email and Slack. Invoices, orders and reports created automatically. Fixes and documentation for scenarios you already have.</p>
+            <h3>In your accounts</h3>
+            <p>Your domain, your Make and Google accounts. You own the site and every scenario, and you can see every run.</p>
           </div>
           <div>
-            <h3>Front-end</h3>
-            <p>Landing pages and business websites, forms, dashboards and client portals, built in React and Next.js.</p>
+            <h3>Ready for errors</h3>
+            <p>Retries for timeouts and server errors, limits on how fast we call each service, and an alert when something still fails.</p>
           </div>
           <div>
-            <h3>Build and Handover</h3>
-            <p>We build the system in your accounts and hand it to your team. $4,500, with support at $300 per month.</p>
+            <h3>Documented</h3>
+            <p>Each scenario gets a short description of what it does and where to change it, so your team is never stuck.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tools-title">
+      <div class="wrap">
+        <h2 class="h2" id="tools-title">Tools we work with</h2>
+        <p class="intro">Make connects to most business software. These are the tools we use most often.</p>
+        <ul class="tools">
+          <li>Make.com</li><li>Google Sheets</li><li>Apps Script</li><li>Google Drive</li><li>Gmail</li><li>OpenAI</li><li>Slack</li><li>Wix</li><li>Facebook and Instagram</li><li>LinkedIn</li><li>Dropbox</li><li>Telegram</li><li>React</li><li>Next.js</li>
+        </ul>
       </div>
     </section>
 
@@ -558,19 +225,21 @@
       <div class="wrap">
         <h2 class="h2" id="faq-title">Questions</h2>
         <div class="faq-list">
-          <details><summary>Will the content sound generic?<span class="pm" aria-hidden="true"></span></summary><p>Each brand gets its own voice guide, topics and keywords. A person approves every piece, and edits take a minute in the sheet.</p></details>
-          <details><summary>Which websites do you support?<span class="pm" aria-hidden="true"></span></summary><p>Wix today, WordPress on request.</p></details>
-          <details><summary>What if a platform changes its API?<span class="pm" aria-hidden="true"></span></summary><p>That is covered by the monthly plan. We watch every publication and fix issues before they pile up.</p></details>
-          <details><summary>Do I need a Make account?<span class="pm" aria-hidden="true"></span></summary><p>Yes. The system runs in your accounts, so you own it. We set everything up.</p></details>
-          <details><summary>Can I start small?<span class="pm" aria-hidden="true"></span></summary><p>Yes. The paid pilot covers one brand for 30 days.</p></details>
+          <details><summary>Do you build the whole website?<span class="pm" aria-hidden="true"></span></summary><p>Yes: the pages, the forms and the automation behind them. You give us your services, areas and photos, and we write the rest with you.</p></details>
+          <details><summary>Can you work with the site I already have?<span class="pm" aria-hidden="true"></span></summary><p>In most cases, yes. We check how your forms work first and tell you if a rebuild would be simpler.</p></details>
+          <details><summary>Do I need a Make account?<span class="pm" aria-hidden="true"></span></summary><p>Yes. The scenarios run in your account, so you own them. If you don't have one yet, we help you pick a plan and set it up.</p></details>
+          <details><summary>Who owns what you build?<span class="pm" aria-hidden="true"></span></summary><p>You do. Everything is built in your accounts and stays there.</p></details>
+          <details><summary>Can you fix scenarios someone else built?<span class="pm" aria-hidden="true"></span></summary><p>Yes. We review them, fix what is broken, and write down how they work.</p></details>
+          <details><summary>What does it cost?<span class="pm" aria-hidden="true"></span></summary><p>It depends on the site and the processes. Email us, and we reply with a short plan and a price.</p></details>
+          <details><summary>What if a tool changes and a scenario stops working?<span class="pm" aria-hidden="true"></span></summary><p>You get an alert, and we fix it. Ask about ongoing support when we send the plan.</p></details>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 class="h2" id="contact-title">Send us your current content process.</h2>
-        <p class="intro">Tell us how many brands or locations you run and which channels you post to. We reply within one business day with a short plan.</p>
+        <h2 class="h2" id="contact-title">Send us your website address.</h2>
+        <p class="intro">We send a test inquiry through your form, see what happens to it, and reply within one business day with what we found and a short plan. No website yet? Tell us what you do and where.</p>
         <div class="mailbox">
           <a class="mail" href="mailto:contact@tessomate.com">contact@tessomate.com</a>
           <button class="sign sign-ghost copy" type="button" data-copy="contact@tessomate.com">
@@ -593,20 +262,16 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var LABEL = { "drafting": "DRAFTING", "in-review": "IN REVIEW", "approved": "APPROVED", "scheduled": "SCHEDULED", "published": "PUBLISHED" };
-    var WIDTH = 9;
-
+    var LABEL = { "queued": "QUEUED", "running": "RUNNING", "retrying": "RETRYING", "done": "DONE", "sent": "SENT", "scheduled": "SCHEDULED" };
     function pad(t, n) { while (t.length < n) t += " "; return t; }
     function flipTo(el, text, n) {
       text = pad(text, n);
-      var cells = el.querySelectorAll(".flap > span");
-      cells.forEach(function (s, i) {
+      el.querySelectorAll(".flap > span").forEach(function (s, i) {
         var next = text[i] === " " ? "\u00a0" : text[i];
         if (s.textContent === next) return;
         if (reduce || !s.animate) { s.textContent = next; return; }
-        var d = i * 38;
         s.animate([{ transform: "rotateX(0deg)" }, { transform: "rotateX(-90deg)" }],
-          { duration: 110, delay: d, easing: "cubic-bezier(0.77, 0, 0.175, 1)", fill: "forwards" })
+          { duration: 110, delay: i * 38, easing: "cubic-bezier(0.77, 0, 0.175, 1)", fill: "forwards" })
           .onfinish = function () {
             s.textContent = next;
             s.animate([{ transform: "rotateX(90deg)" }, { transform: "rotateX(0deg)" }],
@@ -614,41 +279,26 @@
           };
       });
     }
-    function setStatus(holder, state) {
-      var f = holder.querySelector(".flaps");
+    function setStatus(td, state) {
+      var f = td.querySelector(".flaps");
       f.setAttribute("data-state", state);
-      flipTo(f, LABEL[state], WIDTH);
-      holder.querySelector(".sr").textContent = LABEL[state].toLowerCase();
+      flipTo(f, LABEL[state], 9);
+      td.querySelector(".sr").textContent = LABEL[state].toLowerCase();
     }
-
-    var tbody = document.getElementById("board-rows");
-    var statusCells = tbody.querySelectorAll("td.status");
-    var steps = [[1, "published"], [4, "in-review"], [3, "approved"], [2, "scheduled"]];
-    function runBoard() {
+    var cells = document.querySelectorAll("#runs td.status");
+    var steps = [[1, "done"], [2, "done"], [3, "sent"], [4, "scheduled"]];
+    function run() {
       steps.forEach(function (s, i) {
-        setTimeout(function () { setStatus(statusCells[s[0]], s[1]); }, 900 + i * 1400);
+        setTimeout(function () { setStatus(cells[s[0]], s[1]); }, 700 + i * 900);
       });
     }
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) { io.disconnect(); runBoard(); }
+        if (e[0].isIntersecting) { io.disconnect(); run(); }
       }, { threshold: 0.4 });
       io.observe(document.querySelector(".board"));
-    } else { runBoard(); }
+    } else { run(); }
 
-    /* Demo sheet approval */
-    document.querySelectorAll(".sheet tbody tr").forEach(function (tr) {
-      var st = tr.querySelector(".st");
-      var f = st.querySelector(".flaps");
-      tr.querySelector("input").addEventListener("change", function (e) {
-        var on = e.target.checked;
-        f.setAttribute("data-state", on ? "scheduled" : "in-review");
-        flipTo(f, on ? tr.getAttribute("data-time") : "IN REVIEW", WIDTH);
-        st.querySelector(".sr").textContent = on ? "scheduled " + tr.getAttribute("data-time").toLowerCase() : "in review";
-      });
-    });
-
-    /* Copy address */
     var copyBtn = document.querySelector(".copy");
     copyBtn.addEventListener("click", function () {
       var done = function () {
