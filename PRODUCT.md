@@ -46,7 +46,7 @@ Visitors compare Tessomate with freelancers on Upwork and with doing it themselv
 
 - Name: Tessomate. Slogans: "Your tools, working as one system." and "We build the pieces. We make them work."
 - Logo: tile T of five rounded squares. Next to the word TESSOMATE the top-middle tile is gold with a dark outline (without it the T reads as Y at small sizes). Standalone, the top-middle tile is plain gold.
-- Visual world: departures board (see DESIGN.md). Home hero: "A website that never loses a lead."
+- Visual world: departures board (see DESIGN.md). Home hero: "A website that answers every lead."
 
 ## Evidence on Hand
 
