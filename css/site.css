@@ -141,7 +141,7 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 
 /* Route */
 .route { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
-.route::before { content: ""; position: absolute; left: 11px; right: 11px; top: 10px; height: 3px; background: var(--ink); border-radius: 2px; }
+.route::before { content: ""; position: absolute; left: 11px; right: 11px; top: 10px; height: 3px; background: var(--sign); border-radius: 2px; }
 .stop { position: relative; padding-right: 28px; }
 .stop .dot { width: 23px; height: 23px; border-radius: 5px; background: var(--ink); border: 4px solid var(--wall); box-sizing: content-box; margin: -4px 0 0 -4px; }
 .stop.human .dot { background: var(--gold); box-shadow: 0 0 0 2px var(--ink) inset; }
@@ -251,7 +251,7 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .fine { margin-top: 24px; max-width: 70ch; color: var(--graphite); font-size: 16px; }
 
 /* Other work */
-.other-grid { margin-top: clamp(32px, 5vw, 48px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 3px solid var(--ink); }
+.other-grid { margin-top: clamp(32px, 5vw, 48px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 3px solid var(--sign); }
 .other-grid > div { padding: 22px 24px 0 0; }
 .other-grid > div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
 .other-grid h3 { font-size: 26px; letter-spacing: 0.02em; text-transform: uppercase; }
@@ -268,7 +268,7 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font: 600 clamp(22px, 2.2vw, 26px)/1.2 var(--cond); letter-spacing: 0.01em; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq .pm { width: 22px; height: 22px; position: relative; flex: none; }
-.faq .pm::before, .faq .pm::after { content: ""; position: absolute; left: 3px; right: 3px; top: 10px; height: 2.5px; background: var(--ink); border-radius: 2px; transition: transform 200ms var(--ease-out); }
+.faq .pm::before, .faq .pm::after { content: ""; position: absolute; left: 3px; right: 3px; top: 10px; height: 2.5px; background: var(--sign); border-radius: 2px; transition: transform 200ms var(--ease-out); }
 .faq .pm::after { transform: rotate(90deg); }
 .faq details[open] .pm::after { transform: rotate(0deg); }
 .faq details p { padding: 0 0 22px; max-width: 64ch; color: var(--graphite); }
@@ -307,13 +307,13 @@ footer a { color: #C9CDD6; }
   .board.runs td.scn { grid-area: scn; }
   .board.runs td.what { grid-area: what; color: #B9BECA; font-size: 17px; }
 }
-.uses { margin-top: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--ink); }
+.uses { margin-top: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--sign); }
 .use { padding: 24px 28px 26px 0; border-bottom: 1px solid var(--rule); }
 .use:nth-child(even) { padding-left: 28px; padding-right: 0; border-left: 1px solid var(--rule); }
 .use h3 { font-size: 30px; letter-spacing: 0.02em; text-transform: uppercase; }
 .use ul { margin-top: 12px; display: grid; gap: 8px; }
 .use li { padding-left: 22px; position: relative; color: var(--graphite); }
-.use li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 2px; background: var(--ink); }
+.use li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 2px; background: var(--sign); }
 @media (max-width: 760px) { .uses { grid-template-columns: minmax(0, 1fr); } .use, .use:nth-child(even) { padding: 22px 0; border-left: 0; } }
 .fixit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 @media (max-width: 860px) { .fixit { grid-template-columns: minmax(0, 1fr); } }
@@ -328,3 +328,4 @@ footer a { color: #C9CDD6; }
 .flaps[data-state="retrying"] .flap { color: #F4A37A; }
 .flaps[data-state="queued"] .flap { color: #9BA1AE; }
 .flaps[data-state="sent"] .flap { color: var(--gold); }
+.flaps[data-state="scheduled"] .flap { color: #A9BDEB; }
