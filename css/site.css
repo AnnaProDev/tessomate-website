@@ -378,3 +378,8 @@ footer .wrap.foot-bar { color: #8E94A3; }
 .foot-bar a { color: #A9AEBB; }
 .checklist li b { line-height: 1.3; }
 @media (max-width: 760px) { .board td { line-height: 1.32; } }
+/* Phones: the header scrolls away with the page instead of covering the headline */
+@media (max-width: 760px) {
+  .top { position: relative; }
+  html { scroll-padding-top: 0; }
+}
