@@ -33,9 +33,11 @@ Status colours on flaps: done and published gold; running and scheduled white; r
 
 ## Logo
 
-Tile T next to the wordmark: top-middle tile gold with an outline. Standalone tile T: plain gold tile.
+- Dark logo on a light background: the gold top-middle tile has a thin dark outline.
+- Light logo on a dark background (header, footer, og image, favicon): plain gold tile, no outline.
 
 ## Motion
 
-- Board statuses flip once when the board scrolls into view (rotateX halves, 110 ms + 130 ms, 38 ms stagger per cell). No looping.
+- Hero: one inquiry travels down the board as a gold tile on a faint cobalt rail; each row flips its status when the tile arrives (tile move 420 ms ease-in-out, flaps 110 ms + 130 ms, 38 ms stagger per cell). Runs once on view; "Send a test inquiry" replays it with the visitor's current time. No looping.
+- How we work: the line between steps draws once (900 ms). FAQ answers fade in (220 ms).
 - Buttons scale to 0.97 on press; hover only on fine pointers. Reduced motion swaps text without flipping.
