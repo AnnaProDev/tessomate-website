@@ -38,8 +38,19 @@
         <a class="link" href="#automate">Automation</a>
         <a class="link" href="#how">How we work</a>
         <a class="sign sign-gold" href="#contact">Email us</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </nav>
     </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+      <a href="#websites">Websites</a>
+      <a href="#automate">Automation</a>
+      <a href="#how">How we work</a>
+      <a href="#faq-title">Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -414,6 +425,18 @@
       }, { threshold: 0.5 });
       io2.observe(route);
     }
+
+    /* Mobile menu */
+    var menuBtn = document.querySelector(".menu-btn"), menu = document.getElementById("mobile-menu");
+    function setMenu(open) {
+      menu.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
+    menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); } });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".top")) setMenu(false); });
 
     var copyBtn = document.querySelector(".copy");
     copyBtn.addEventListener("click", function () {
